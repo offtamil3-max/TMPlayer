@@ -50,6 +50,17 @@ jobs:
           "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-37.0" "build-tools;36.0.0"
           if [ -d "$SDK_ROOT/platforms/android-37.0" ] && [ ! -e "$SDK_ROOT/platforms/android-37" ]; then ln -s android-37.0 "$SDK_ROOT/platforms/android-37"; fi
 
+      - name: Configure Telegram API credentials
+        env:
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+        run: |
+          if [ -z "$TG_API_ID" ] || [ -z "$TG_API_HASH" ]; then
+            echo "::error::Add TG_API_ID and TG_API_HASH in GitHub repository Actions secrets before building an installable Telegram client."
+            exit 1
+          fi
+          printf "TG_API_ID=%s\\nTG_API_HASH=%s\\n" "$TG_API_ID" "$TG_API_HASH" > local.properties
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
