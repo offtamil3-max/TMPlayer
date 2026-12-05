@@ -958,7 +958,7 @@ fun MediaGridScreen(
                                         selected = if (selecting) selected.containsKey(item.id) else null,
                                         onClick = {
                                             tileReturn.open(shelved.key, feedIndexOfTile(feed, shelved.key))
-                                            if (selecting) toggle(item) else if (detailFirst) details.open(item) else onPlay(item)
+                                            if (selecting) toggle(item) else onPlay(item)
                                         },
                                         onLongClick = if (selecting) null else {
                                             {
