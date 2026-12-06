@@ -1,5 +1,7 @@
 package com.tmplayer.data
 
+import com.tmplayer.i18n.L
+
 /**
  * A Telegram attachment as it appears in a file-manager listing. This is deliberately independent
  * of TDLib so classification, filtering and ordering can be tested without an account or a device.
@@ -23,7 +25,7 @@ data class TelegramFile(
     /** A safe display name when Telegram supplied no filename. */
     val displayName: String
         get() = fileName.trim().substringAfterLast('/').substringAfterLast('\\')
-            .takeIf { it.isNotBlank() } ?: "Untitled file"
+            .takeIf { it.isNotBlank() } ?: L.mediaUntitledFile
 
     /** Classification is derived rather than persisted, so a corrected MIME type is reflected. */
     val kind: TelegramFileKind get() = TelegramFiles.kindOf(fileName, mimeType)
